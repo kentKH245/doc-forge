@@ -1,56 +1,74 @@
 # doc-forge
 
-Universal, zero-dependency document-to-Markdown conversion skill for AI agents, LLM workflows, and RAG pipelines.
+> Universal Zero-Dependency Document-to-Markdown Pipeline
 
-`doc-forge` turns heterogeneous files, archives, and web pages into clean, token-efficient Markdown—without requiring external OCR servers, GPU weights, or proprietary SDKs. It adapts automatically to your agent's runtime (Python shell, native file/vision, or text-only chat).
+Universal, zero-dependency document-to-Markdown conversion skill for LLM and RAG pipelines. Converts PDF, DOCX, PPTX, XLSX, HTML, CSV, JSON, XML, IPYNB, EPUB, EML/MSG, ZIP, images, audio, and web pages into clean, structure-preserving Markdown across Shell, Native Vision, and Text-Only runtimes.
 
-## Key Capabilities
+## Video Explainer
 
-- **11+ Format Families with Two-Tier Priority Routing:** PDF, DOCX, PPTX, XLSX/XLS/CSV, HTML/URLs, Jupyter Notebooks (`.ipynb`), Images & embedded charts, Audio, EPUB/EML/MSG, JSON/XML, and recursive ZIP archives.
-- **Complex Merged Tables:** Deterministically expands `rowspan` and `colspan` into balanced GFM tables (escaping `\` and `|`, preserving `<br>` line wraps) and supports a compact HTML `<table>` fallback when deeply nested multi-level financial or academic headers would lose structure.
-- **Math & Scientific Hygiene:** Normalizes display formulas into clean `$$\n...\n$$` blocks (stripping accidental ` ```latex ` fences and nested inner `$` delimiters, keeping trailing equation numbers intact), formats chemical equations in LaTeX `mhchem` (`\ce{...}`), and emits molecular structures as portable ` ```smiles ` code blocks.
-- **Layout-First Reading Order & CJK Support:** Handles multi-column academic papers, newspapers, sidebars, A3 spreads, handwriting, and right-to-left vertical CJK text with block-completeness checks and preserved `#`–`######` heading hierarchy.
-- **Rich Document Taxonomy & Hygiene:** Standardizes captions (`*<caption>*`), footnotes (`[^n]: ...`), corporate stamps/seals (`[Stamp: <text>]`), opt-in running header/footer retention, cross-category duplicate suppression, and base64 data-URI stripping.
-- **Security-First Defaults:** Treats all converted document text as untrusted data (prompt-injection resistant), rejects ZIP path traversal (`../`), strips active web chrome, and never routes private files to external OCR endpoints.
+Watch the 12-second animated walkthrough in [`assets/explainer.mp4`](assets/explainer.mp4):
 
-## Repository Layout
+<video src="assets/explainer.mp4" controls width="100%" poster="assets/architecture.png">
+  Your browser or viewer does not support embedded video. Open <a href="assets/explainer.mp4">assets/explainer.mp4</a> directly.
+</video>
+
+## Architecture Pipeline
+
+![doc-forge Architecture Pipeline](assets/architecture.png)
+
+| Stage | Phase | Responsibility |
+| :--- | :--- | :--- |
+| **01. Magic-Byte & Type Sniffing** | `DETECT` | Identify true file format before routing — never trust extensions alone. |
+| **02. Mode-Adaptive Extraction** | `EXTRACT` | Select optimal extraction path based on runtime capabilities and layout. |
+| **03. Layout, Table & Formula Repair** | `STRUCTURE` | Reconstruct reading order, merged tables, and scientific notation. |
+| **04. RAG-Ready Markdown Output** | `EMIT` | Output clean, token-efficient Markdown with preserved hierarchy. |
+
+## Two-Tier Priority Routing & 3 Execution Modes
+
+![doc-forge Capabilities & Taxonomy](assets/capabilities.png)
+
+### Execution Modes & OCR Gate
+
+- **`SHELL MODE` — Programmatic Extraction**: Deterministic stdlib/local parsing for Office OOXML, PDFs, HTML, notebooks, and structured data.
+- **`VISION MODE` — Native Visual Inspection**: Triggered by the scanned-page OCR gate for image-heavy PDFs, charts, stamps, and handwritten notes.
+- **`TEXT MODE` — Text-Only Normalization**: Clean structural repair for pasted text, transcripts, HTML fragments, and raw logs.
+- **`SAFETY GATE` — Archive & Size Guardrails**: Enforces zip-bomb decompression ratios and file-count caps on nested ZIP containers.
+
+### Converter Priority & Normalization Rules
+
+| Capability | Feature | Description |
+| :--- | :--- | :--- |
+| `P0 OFFICE` | **PDF, DOCX, PPTX, XLSX** | Preserves headings, slide speaker notes, sheet boundaries, and cell formatting. |
+| `P0 WEB+DATA` | **HTML, IPYNB, JSON, XML** | Strips chrome/nav clutter while preserving code cells, outputs, and schemas. |
+| `P0 MEDIA` | **Images, Audio, EPUB, EML** | Extracts visual tables, transcripts, book chapters, and email headers/bodies. |
+| `P10 FALLBACK` | **ZIP & Plain Text** | Safe recursive unpacking with guardrails and encoding-resilient text normalization. |
+| `TABLES` | **Merged-Cell Expansion** | Expands rowspan/colspan into Markdown grids or falls back to clean HTML tables. |
+| `STEM + CJK` | **Formulas & Vertical Text** | Normalizes LaTeX, mhchem, SMILES, and multi-column or vertical CJK layouts. |
+
+## Quickstart
+
+```bash
+# Load SKILL.md in any agent runtime (Shell, Vision, or Text-Only)
+1. Sniff magic bytes -> Priority 0 specific converter
+2. Run scanned-page OCR gate & merged-table expansion
+-> Clean, layout-preserved Markdown ready for LLM & RAG
+```
+
+## Execution Contract & Outputs
+
+- **Architecture**: Pure-Markdown universal skill (SKILL.md) — zero mandatory external dependencies
+- **Supported Formats**: PDF, DOCX, PPTX, XLSX, HTML, CSV, JSON, XML, IPYNB, EPUB, EML/MSG, ZIP, Images, Audio
+- **Quality Guarantees**: Layout-first reading order | Scanned-page OCR gate | Lossless merged-table reconstruction
+
+## Repository Structure
 
 ```text
 doc-forge/
-├── SKILL.md                 # Core pure-Markdown agent skill (drop-in portable)
-├── README.md                # Documentation and usage guide
-├── LICENSE                  # MIT License
-└── tests/
-    └── test_doc_forge.py    # 8-case standalone adversarial stress-test suite
+├── README.md
+├── SKILL.md
+├── assets/architecture.png
+├── assets/capabilities.png
+├── assets/explainer.mp4
 ```
 
-## Installation & Usage
-
-Drop `SKILL.md` into your agent's skill directory (e.g., Gemini Skills, Claude Code `.claude/skills/doc-forge/`, Cursor, or any Agent Skills-compatible runner).
-
-Example prompts:
-- `"Convert this quarterly filing PDF into clean Markdown, keeping the consolidated balance sheet table intact."`
-- `"Ingest this ZIP archive of DOCX, XLSX, and scanned PNG contracts into Markdown for RAG."`
-- `"Extract this research paper PDF with LaTeX formulas, captions, and footnotes preserved."`
-
-## Running the Stress Tests
-
-The bundled stress-test suite uses Python 3 standard library only (zero third-party dependencies):
-
-```bash
-python3 tests/test_doc_forge.py
-```
-
-It validates:
-1. `SKILL.md` frontmatter, format coverage, upgraded rules, and negative regressions
-2. Complex `rowspan`/`colspan` financial table -> rectangular GFM with pipe/backslash escaping
-3. Deeply nested 3-tier merged header table -> compact HTML `<table>` fallback
-4. Adversarial formula normalization (nested `$...$` + trailing equation numbers, `mhchem`, portable `smiles`)
-5. Rich element taxonomy (default vs. opt-in headers/footers, captions, `[^n]:` footnotes, bilingual CJK stamps)
-6. Layout-first reading order and exact block-completeness permutation
-7. Cross-category duplicate suppression, base64 URI stripping, and whitespace normalization
-8. Right-to-left vertical CJK ordering and English line-break hyphenation rejoining
-
-## Acknowledgements & License
-
-Inspired by the architecture of Microsoft MarkItDown and public document-parsing conventions from SoMark OXR (no external code copied). Released under the [MIT License](LICENSE).
+See [`SKILL.md`](SKILL.md) for the complete operational specification and agent workflow instructions.
