@@ -8,7 +8,10 @@ Universal, zero-dependency document-to-Markdown conversion skill for LLM and RAG
 
 Watch the 12-second animated walkthrough:
 
-[[assets/explainer.mp4](https://github.com/kentKH245/doc-forge/blob/main/assets/explainer.mp4)](https://github.com/kentKH245/doc-forge/blob/127c07154ce14001ca4fe4a61a5e10eaab8481ec/assets/explainer.mp4)
+
+
+https://github.com/user-attachments/assets/4d274e2d-0389-40be-aa2e-7ffff63744fa
+
 
 
 ## Architecture Pipeline
