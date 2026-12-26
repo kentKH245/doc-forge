@@ -6,9 +6,9 @@ Universal, zero-dependency document-to-Markdown conversion skill for LLM and RAG
 
 ## Video Explainer
 
-Watch the 12-second animated walkthrough):
+Watch the 12-second animated walkthrough:
 
-[assets/explainer.mp4](https://github.com/kentKH245/doc-forge/blob/main/assets/explainer.mp4)
+[[assets/explainer.mp4](https://github.com/kentKH245/doc-forge/blob/main/assets/explainer.mp4)](https://github.com/kentKH245/doc-forge/blob/127c07154ce14001ca4fe4a61a5e10eaab8481ec/assets/explainer.mp4)
 
 
 ## Architecture Pipeline
