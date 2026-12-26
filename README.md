@@ -6,11 +6,10 @@ Universal, zero-dependency document-to-Markdown conversion skill for LLM and RAG
 
 ## Video Explainer
 
-Watch the 12-second animated walkthrough in [`assets/explainer.mp4`](assets/explainer.mp4):
+Watch the 12-second animated walkthrough):
 
-<video src="assets/explainer.mp4" controls width="100%" poster="assets/architecture.png">
-  Your browser or viewer does not support embedded video. Open <a href="assets/explainer.mp4">assets/explainer.mp4</a> directly.
-</video>
+[assets/explainer.mp4](https://github.com/kentKH245/doc-forge/blob/main/assets/explainer.mp4)
+
 
 ## Architecture Pipeline
 
