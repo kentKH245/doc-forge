@@ -13,6 +13,10 @@
 
 Convert massive PDFs, SEC EDGAR filings, HKEX bilingual prospectuses, Office files, web pages, and archives into clean, boundary-marked Markdown — with **hard-capped chunked reading**, **cached SQLite FTS5 search**, and **deterministic coverage verification**.
 
+
+https://github.com/user-attachments/assets/6ed95d4c-fc13-4ff9-bd31-a87574f7ece9
+
+
 ## Why `doc-forge`
 
 Most LLM document workflows fail in one of three ways: dumping a 500-page filing straight into the context window, silently dropping scanned pages or Word tracked changes, or pulling in heavy ML/pip dependencies that break inside locked-down sandboxes.
@@ -117,6 +121,6 @@ doc-forge/
     └── test_smoke.py        # 20 offline unit and regression tests
 ```
 
-## Author
+<br />
 
-Maintained by [@kentKH245](https://github.com/kentKH245).
+<p align="center"><sub>Open-source by <a href="https://github.com/kentKH245"><strong>@kentKH245</strong></a> &middot; Pure Python 3 Standard Library</sub></p>
